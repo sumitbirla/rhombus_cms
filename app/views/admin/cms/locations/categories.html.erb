@@ -1,27 +1,11 @@
-<style>
-    form ul {
-        list-style-type: none;
-    }
-
-    form li {
-        margin: 10px;
-        padding-top: 5px;
-    }
-
-    form li input {
-        position: relative;
-        top: -4px;
-    }
-</style>
-
 <h2><i class="fa fa-map-marker"></i>&nbsp; <%= @location.name %></h2>
 
 
-<ul class="nav nav-tabs">
-  <li><%= link_to "Summary", edit_admin_cms_location_path(@location) %></li>
-  <li><%= link_to "Pictures", pictures_admin_cms_location_path(@location) %></a></li>
-  <li class="active"><a href="#">Categories</a></li>
-  <li><%= link_to "Extra Properties", extra_properties_admin_cms_location_path(@location) %></li>
+<ul class="nav nav-tabs mb-3">
+  <li class="nav-item"><%= link_to "Summary", edit_admin_cms_location_path(@location), class: "nav-link" %></li>
+  <li class="nav-item"><%= link_to "Pictures", pictures_admin_cms_location_path(@location), class: "nav-link" %></li>
+  <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Categories</a></li>
+  <li class="nav-item"><%= link_to "Extra Properties", extra_properties_admin_cms_location_path(@location), class: "nav-link" %></li>
 </ul>
 
 <br/>
@@ -32,22 +16,22 @@
   <% categories = Category.where(entity_type: :location).load
      pcats = @location.categories
      top_levels = categories.select { |c| c.parent_id == nil } %>
-  <ul>
+  <ul class="list-unstyled">
     <% top_levels.each do |cat|
       children = categories.select { |c| c.parent_id == cat.id } %>
       <li>
-        <input type="checkbox" name="category_ids[]" value="<%= cat.id %>" <%= "checked='checked'" if pcats.include?(cat) %>/> &nbsp; <%= cat.name %>
-        <ul>
+        <label class="form-check mb-1"><input type="checkbox" class="form-check-input" name="category_ids[]" value="<%= cat.id %>" <%= "checked='checked'" if pcats.include?(cat) %>> <span class="form-check-label"><%= cat.name %></span></label>
+        <ul class="list-unstyled ms-4 mt-1">
           <% children.each do |child| %>
             <li>
-              <input type="checkbox" name="category_ids[]" value="<%= child.id %>" <%= "checked='checked'" if pcats.include?(child) %>/> &nbsp; <%= child.name %>
+              <label class="form-check mb-1"><input type="checkbox" class="form-check-input" name="category_ids[]" value="<%= child.id %>" <%= "checked='checked'" if pcats.include?(child) %>> <span class="form-check-label"><%= child.name %></span></label>
             </li>
           <% end %>
         </ul>
       </li>
     <% end %>
   </ul>
-  <div class="form-actions">
+  <div>
     <button class="btn btn-primary">Update</button>
   </div>
 </form>

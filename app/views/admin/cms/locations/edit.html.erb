@@ -1,10 +1,10 @@
 <h2><i class="fa fa-map-marker"></i>&nbsp; <%= @location.name %></h2>
 
 <% unless @location.id.nil? %>
-  <ul class="nav nav-tabs" style="margin-bottom: 20px;">
-    <li class="active"><a href="#">Summary</a></li>
-    <li><%= link_to "Pictures", pictures_admin_cms_location_path(@location) %></a></li>
-    <li><%= link_to "Extra Properties", extra_properties_admin_cms_location_path(@location) %></li>
+  <ul class="nav nav-tabs mb-3">
+    <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Summary</a></li>
+    <li class="nav-item"><%= link_to "Pictures", pictures_admin_cms_location_path(@location), class: "nav-link" %></li>
+    <li class="nav-item"><%= link_to "Extra Properties", extra_properties_admin_cms_location_path(@location), class: "nav-link" %></li>
   </ul>
 <% end %>
 

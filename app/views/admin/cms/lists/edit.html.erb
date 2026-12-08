@@ -2,7 +2,6 @@
 
 
 <%= simple_form_for [:admin, :cms, @list] do |f| %>
-  <input type="hidden" name="add_more_items" value=""/>
 
   <%= render 'admin/shared/error_messages', object: f.object %>
 
@@ -15,12 +14,12 @@
   </div>
 
 
-  <div class="panel panel-info">
-    <div class="panel-heading">
-      <%= link_to '+ add more items', '#', class: 'add-more-items pull-right' %>
+  <div class="card mb-3 border-info-subtle card-info">
+    <div class="card-header">
+      <button type="submit" name="add_more_items" value="<%= @list.items.length %>" class="btn btn-link btn-sm p-0 float-end">+ add more items</button>
       Items
     </div>
-    <div class="panel-body">
+    <div class="card-body">
       <table class="table">
         <tr>
           <th>Value</th>
@@ -32,12 +31,12 @@
             item = @list.items[itemf.index]
           %>
           <tr>
-            <td><%= itemf.input_field :value, rows: 4, cols: 80 %></td>
+            <td><%= itemf.input_field :value, rows: 4, class: "form-control" %></td>
             <td>
               <table class="summary">
                 <tr>
                   <td>Priority: &nbsp;</td>
-                  <td><%= itemf.input_field :priority %></td>
+                  <td><%= itemf.input_field :priority, class: "form-control form-control-sm" %></td>
                 </tr>
                 <tr>
                   <td>BG Color: &nbsp;</td>
@@ -50,7 +49,7 @@
               </table>
             </td>
             <td>
-              <i class="fa fa-times"></i>
+              <button type="button" class="btn btn-link btn-sm p-0 text-secondary" data-remove-row title="Remove"><i class="fa fa-times"></i></button>
               <%= itemf.hidden_field :_destroy, class: 'destroy' %>
             </td>
           </tr>
@@ -59,7 +58,7 @@
     </div>
   </div>
 
-  <div class="form-actions">
+  <div>
     <%= button_tag "Save changes", :class => "btn btn-primary", data: {disable_with: "<i class='fa fa-spinner fa-spin'></i> Please wait ..."} %>
   </div>
 
@@ -69,38 +68,6 @@
 <%= content_for :title do %>
   List: <%= @list.name %>
 <% end %>
-
-<% content_for :head do %>
-  <style>
-      .form-inline .form-group {
-          margin: 10px 0;
-      }
-
-      .fa-times {
-          cursor: pointer;
-      }
-  </style>
-
-  <script>
-      $(document).ready(function () {
-
-          $(".fa-times").click(function () {
-              $(this).parent().parent().hide("slow");
-              $(this).siblings(".destroy").val("true");
-              return false;
-          });
-
-          $(".add-more-items").click(function () {
-              $("input[name='add_more_items']").val(<%= @list.items.length %>);
-              $("form.form-horizontal").submit();
-          });
-
-      });
-  </script>
-<% end %>
-
-
-
 
 <% content_for :breadcrumbs do %>
   <li><a href="#">CMS</a></li>

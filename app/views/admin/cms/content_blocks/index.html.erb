@@ -1,11 +1,11 @@
-<%= link_to new_admin_cms_content_block_path, class: 'btn btn-sm btn-default pull-right' do %>
+<%= link_to new_admin_cms_content_block_path, class: 'btn btn-sm btn-outline-secondary float-end' do %>
   <i class="fa fa-plus"></i> New content block
 <% end %>
 
 <h2><i class="fa fa-columns"></i>&nbsp; <%= current_domain %> Content Blocks</h2>
 
 <%= will_paginate @content_blocks %>
-<table class="table table-striped table-condensed">
+<table class="table table-striped table-sm">
   <tr>
     <th>ID</th>
     <th>Name</th>

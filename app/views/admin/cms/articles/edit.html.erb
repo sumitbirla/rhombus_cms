@@ -1,15 +1,10 @@
-<style>
-    .form-inline .control-label {
-        width: 80px;
-    }
-</style>
 <h2><i class="fa fa-edit"></i>&nbsp; <%= @article.title %></h2>
 
 <% if @article.persisted? %>
-  <ul class="nav nav-tabs" style="margin-bottom: 20px;">
-    <li class="active"><a href="#">Summary</a></li>
-    <li><%= link_to "Pictures", pictures_admin_cms_article_path(@article) %></a></li>
-    <li><%= link_to "Categories", categories_admin_cms_article_path(@article) %></li>
+  <ul class="nav nav-tabs mb-3">
+    <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Summary</a></li>
+    <li class="nav-item"><%= link_to "Pictures", pictures_admin_cms_article_path(@article), class: "nav-link" %></li>
+    <li class="nav-item"><%= link_to "Categories", categories_admin_cms_article_path(@article), class: "nav-link" %></li>
   </ul>
 <% end %>
 
@@ -31,15 +26,12 @@
     </div>
 
     <div class="col-md-4">
-      <div class="panel panel-default options-panel">
-        <div class="panel-heading">Options</div>
-        <div class="panel-body">
-          <b>Status: </b> &nbsp;
-          <%= f.input_field :status, collection: ["draft", "pending", "published", "removed"] %><br><br>
-
-
-          <%= f.input_field :allow_comments %> Allow comments <br>
-          <%= f.input_field :allow_pings %> Allow pings <br><br>
+      <div class="card mb-3 options-panel">
+        <div class="card-header">Options</div>
+        <div class="card-body">
+          <%= f.input :status, collection: ["draft", "pending", "published", "removed"], wrapper: :admin_vertical_select %>
+          <%= f.input :allow_comments, wrapper: :admin_vertical_boolean, wrapper_html: { class: "mb-1" } %>
+          <%= f.input :allow_pings, wrapper: :admin_vertical_boolean, wrapper_html: { class: "mb-0" } %>
         </div>
       </div>
     </div>
@@ -47,7 +39,7 @@
 
   <hr/>
 
-  <b>Body</b><br>
+  <label class="form-label fw-semibold">Body</label>
   <%= ckeditor_input_field(@article, "body") %>
 
   <%= button_tag "Save changes", :class => "btn btn-primary", data: {disable_with: "<i class='fa fa-spinner fa-spin'></i> Please wait ..."} %>

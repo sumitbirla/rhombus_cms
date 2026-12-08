@@ -4,9 +4,9 @@
     }
 </style>
 
-<div class="pull-right">
-  <a href="/articles/<%= @article.slug %>" class="btn btn-sm btn-default">view</a>
-  <%= link_to "edit", edit_admin_cms_article_path(@article), class: "btn btn-sm btn-default" %>
+<div class="float-end">
+  <a href="/articles/<%= @article.slug %>" class="btn btn-sm btn-outline-secondary">view</a>
+  <%= link_to "edit", edit_admin_cms_article_path(@article), class: "btn btn-sm btn-outline-secondary" %>
 </div>
 
 
@@ -14,7 +14,7 @@
 <%= tag_list @article %>
 <hr>
 
-<div class="row-fluid">
+<div class="row">
   <div class="col-md-8" style="padding-bottom: 30px;">
 
     <h4>Excerpt</h4>
@@ -28,7 +28,7 @@
 
 
   <div class="col-md-4">
-    <table class="table summary table-condensed">
+    <table class="table summary table-sm">
       <tr>
         <td>Status</td>
         <td><%= article_status(@article) %></td>
@@ -62,7 +62,7 @@
     <h4>Pictures</h4>
     <% if @article.pictures.length > 0 %>
       <a href="<%= cdn_image_url @article.pictures[0], 800, 700, 0 %>" data-lightbox="image-1">
-        <img src="<%= cdn_image_url @article.pictures[0], 400, 300, 2 %>" class="img-responsive" title="<%= @article.pictures[0].caption %>"/>
+        <img src="<%= cdn_image_url @article.pictures[0], 400, 300, 2 %>" class="img-fluid" title="<%= @article.pictures[0].caption %>"/>
       </a>
     <% end %>
 
@@ -78,7 +78,7 @@
     <hr/>
   </div>
 
-</div> <!-- row-fluid -->
+</div>
 
 
 

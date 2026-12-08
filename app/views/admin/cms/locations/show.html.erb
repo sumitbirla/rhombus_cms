@@ -1,4 +1,4 @@
-<%= link_to "edit", edit_admin_cms_location_path(@location), class: "btn btn-sm btn-default pull-right" %>
+<%= link_to "edit", edit_admin_cms_location_path(@location), class: "btn btn-sm btn-outline-secondary float-end" %>
 
 <h2><i class="fa fa-location-arrow"></i>&nbsp; <%= @location.name %></h2>
 <%= tag_list @location %>
@@ -7,15 +7,15 @@
 <iframe
   width="100%"
   height="240"
-  frameborder="0" style="border:0; background: #f1f1f1;"
+  frameborder="0" style="border:0; background: var(--bs-tertiary-bg);"
   src="https://www.google.com/maps/embed/v1/place?key=<%= Cache.setting(Rails.configuration.domain_id, "CMS", "Google Maps API Key") %>&zoom=5&q=<%= @location.to_map %>" allowfullscreen>
 </iframe>
 
-<div class="row-fluid">
+<div class="row mt-3">
   <div class="col-md-8">
 
     <h4>Summary</h4>
-    <table class="table table-condensed table-bordered summary">
+    <table class="table table-sm table-bordered summary">
       <%= obj_property(@location, :user) { |x| link_to x.name, admin_system_user_path(x) } %>
       <%= obj_property(@location, :affiliate) { |x| link_to x.name, admin_system_affiliate_path(x) } %>
       <%= obj_property @location, :slug %>
@@ -55,14 +55,14 @@
 
     <h4>Flags</h4>
     <% if @location.hidden %>
-      <span class="label label-warning">hidden</span> &nbsp;
+      <span class="badge text-bg-warning">hidden</span> &nbsp;
     <% else %>
-      <span class="label label-success">visible</span> &nbsp;
+      <span class="badge text-bg-success">visible</span> &nbsp;
     <% end %>
 
   </div>
 
-</div> <!-- row-fluid -->
+</div>
 
 
 

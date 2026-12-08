@@ -8,9 +8,9 @@
   <%= f.input :title %>
   <%= f.input :key %>
   <%= f.input :css_class %>
-  <%= f.input :notes, as: :text, input_html: {class: 'span6', rows: 3} %>
+  <%= f.input :notes, as: :text, input_html: {rows: 3} %>
 
-  <div class="form-actions">
+  <div>
     <%= button_tag "Save changes", :class => "btn btn-primary", data: {disable_with: "<i class='fa fa-spinner fa-spin'></i> Please wait ..."} %>
   </div>
 

@@ -1,29 +1,30 @@
-<form action="/admin/cms/pictures" class="well" method="post">
-  <div>
+<form action="/admin/cms/pictures" class="card card-body bg-body-tertiary mb-3" method="post">
+  <div class="row g-2">
     <%= token_tag %>
     <input type="hidden" name="picture[imageable_id]" value="<%= object.id %>"/>
     <input type="hidden" name="picture[imageable_type]" value="<%= object.class.to_s.downcase %>"/>
     <input type="hidden" name="redirect" value="<%= request.fullpath %>">
 
-    <div>
-      <input type="text" name="picture[file_path]" placeholder="select a picture" id="imageFile" class="col-md-6"> &nbsp;
-      <input type="button" value="Browse Server" class="btn btn-sm btn-primary" onclick="filePopup('imageFile');">
+    <div class="col-12">
+      <div class="input-group input-group-sm">
+        <input type="text" name="picture[file_path]" placeholder="select a picture" id="imageFile" class="form-control">
+        <button type="button" class="btn btn-primary" data-file-popup="imageFile">Browse Server</button>
+      </div>
     </div>
-    <div style="margin-top: 6px;">
-      <input type="text" name="picture[caption]" placeholder="Caption for picture (optional)" class="col-md-5"> &nbsp;
-      <select name="picture[purpose]">
+    <div class="col-12 d-flex flex-wrap gap-2">
+      <input type="text" name="picture[caption]" placeholder="Caption for picture (optional)" class="form-control form-control-sm w-50">
+      <select name="picture[purpose]" class="form-select form-select-sm w-auto">
         <option>web</option>
         <option>web_background</option>
         <option>print_background</option>
         <option>internal</option>
       </select>
-      &nbsp;
       <input type="submit" class="btn btn-sm btn-success" value="Add">
     </div>
   </div>
 </form>
 
-<table class="table table-striped table-condensed">
+<table class="table table-striped table-sm">
   <tr>
     <th>Picture</th>
     <th>Purpose</th>
