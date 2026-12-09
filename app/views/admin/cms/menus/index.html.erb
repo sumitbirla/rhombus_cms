@@ -27,7 +27,7 @@
       <td><%= menu.key %></td>
       <td></td>
       <td><%= menu.title %></td>
-      <td><%= systime menu.created_at %></td>
+      <td><%= systime_short menu.created_at %></td>
       <td>
         <%= link_to "new item", new_admin_cms_menu_item_path(menu_id: menu.id) %> &nbsp;
         <%= link_to "edit", edit_admin_cms_menu_path(menu) %> &nbsp;
@@ -42,7 +42,7 @@
         <td></td>
         <td><%= raw tick(item.enabled) %></td>
         <td>&nbsp; - &nbsp; <%= item.title %></td>
-        <td><%= systime item.created_at %></td>
+        <td><%= systime_short item.created_at %></td>
         <td>
           <%= link_to "edit", edit_admin_cms_menu_item_path(item) %> &nbsp;
           <%= link_to "delete",

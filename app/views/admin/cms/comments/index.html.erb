@@ -14,7 +14,7 @@
   </tr>
   <% @comments.each do |c| %>
     <tr>
-      <td><%= systime c.created_at %></td>
+      <td><%= systime_short c.created_at %></td>
       <td>
         <% unless c.user_id.nil? %>
           <%= link_to c.author, admin_system_user_path(c.user_id) %>

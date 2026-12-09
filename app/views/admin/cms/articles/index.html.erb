@@ -25,7 +25,7 @@
   <% @articles.each do |article| %>
     <tr>
       <td><%= article.id %></td>
-      <td><%= article.published_at.nil? ? "- pending -" : systime(article.published_at) %></td>
+      <td><%= article.published_at.nil? ? "- pending -" : systime_short(article.published_at) %></td>
       <td><%= link_to article.title, admin_cms_article_path(article) %></td>
       <td><%= article.author %></td>
       <td><%= article_status(article) %></td>
