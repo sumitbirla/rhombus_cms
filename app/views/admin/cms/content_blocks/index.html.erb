@@ -7,7 +7,6 @@
 <%= will_paginate @content_blocks %>
 <table class="table table-striped table-sm">
   <tr>
-    <th>ID</th>
     <th>Name</th>
     <th>Content</th>
     <th>&nbsp;</th>
@@ -16,7 +15,6 @@
     content = strip_tags cb.content
     content = content.slice(0, 40) + '...' if content.length > 40 %>
     <tr>
-      <td><%= cb.id %></td>
       <td><%= link_to cb.key, edit_admin_cms_content_block_path(cb) %></td>
       <td><%= content %>
       <td>

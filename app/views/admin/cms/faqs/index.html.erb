@@ -15,7 +15,6 @@
 <%= will_paginate @faqs %>
 <table class="table table-striped table-sm">
   <tr>
-    <th>ID</th>
     <th>Category</th>
     <th>Question</th>
     <th>Sort</th>
@@ -23,9 +22,8 @@
   </tr>
   <% @faqs.each do |faq| %>
     <tr>
-      <td><%= faq.id %></td>
       <td><%= faq.category %></td>
-      <td><%= faq.question %></td>
+      <td><%= link_to faq.question, edit_admin_cms_faq_path(faq) %></td>
       <td><%= faq.sort %></td>
       <td>
         <%= link_to "edit", edit_admin_cms_faq_path(faq) %> &nbsp;
