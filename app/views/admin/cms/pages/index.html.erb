@@ -24,10 +24,10 @@
           <span class="badge text-bg-warning">pending</span>
         <% end %>
       </td>
-      <td class="ralign">
-        <%= link_to "view", "/pages/#{page.slug}", target: '_blank' %> &nbsp;
-        <%= link_to "edit", edit_admin_cms_page_path(page) %> &nbsp;
-        <%= link_to "delete",
+      <td class="actions ralign">
+        <%= link_to "view", "/pages/#{page.slug}", target: '_blank' %> 
+        <%= row_icon_link :edit, edit_admin_cms_page_path(page) %>
+        <%= row_icon_link :delete,
                     {action: "destroy", id: page.id},
                     method: :delete,
                     data: {confirm: "Are you sure?"} %>

@@ -30,9 +30,9 @@
       <td><%= link_to loc.name, admin_cms_location_path(loc) %></td>
       <td><%= loc.to_text(new_line: ", ", skip_country: true) %></td>
       <td><%= loc.phone %></td>
-      <td>
-        <%= link_to "edit", edit_admin_cms_location_path(loc) %> &nbsp;
-        <%= link_to "delete",
+      <td class="actions">
+        <%= row_icon_link :edit, edit_admin_cms_location_path(loc) %>
+        <%= row_icon_link :delete,
                     {action: "destroy", id: loc.id},
                     method: :delete,
                     data: {confirm: "Are you sure?"} %>

@@ -25,9 +25,9 @@
       <td><%= faq.category %></td>
       <td><%= link_to faq.question, edit_admin_cms_faq_path(faq) %></td>
       <td><%= faq.sort %></td>
-      <td>
-        <%= link_to "edit", edit_admin_cms_faq_path(faq) %> &nbsp;
-        <%= link_to "delete",
+      <td class="actions">
+        <%= row_icon_link :edit, edit_admin_cms_faq_path(faq) %>
+        <%= row_icon_link :delete,
                     {action: "destroy", id: faq.id},
                     method: :delete,
                     data: {confirm: "Are you sure?"} %>

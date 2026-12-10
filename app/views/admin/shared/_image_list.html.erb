@@ -54,6 +54,6 @@
           <%= link_to raw('<i class="fa fa-chevron-down"></i>'), movedown_admin_cms_picture_path(pic) %>
         <% end %>
       </td>
-      <td><%= link_to "delete", {action: "destroy", controller: "cms/pictures", id: pic.id}, method: :delete %></td>
+      <td class="actions"><%= row_icon_link :delete, {action: "destroy", controller: "cms/pictures", id: pic.id}, method: :delete %></td>
   <% end %>
 </table>

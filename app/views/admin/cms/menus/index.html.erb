@@ -28,10 +28,10 @@
       <td></td>
       <td><%= menu.title %></td>
       <td><%= systime_short menu.created_at %></td>
-      <td>
-        <%= link_to "new item", new_admin_cms_menu_item_path(menu_id: menu.id) %> &nbsp;
-        <%= link_to "edit", edit_admin_cms_menu_path(menu) %> &nbsp;
-        <%= link_to "delete",
+      <td class="actions">
+        <%= link_to "new item", new_admin_cms_menu_item_path(menu_id: menu.id) %> 
+        <%= row_icon_link :edit, edit_admin_cms_menu_path(menu) %>
+        <%= row_icon_link :delete,
                     {action: "destroy", id: menu.id},
                     method: :delete,
                     data: {confirm: "Are you sure?"} %>
@@ -43,9 +43,9 @@
         <td><%= raw tick(item.enabled) %></td>
         <td>&nbsp; - &nbsp; <%= item.title %></td>
         <td><%= systime_short item.created_at %></td>
-        <td>
-          <%= link_to "edit", edit_admin_cms_menu_item_path(item) %> &nbsp;
-          <%= link_to "delete",
+        <td class="actions">
+          <%= row_icon_link :edit, edit_admin_cms_menu_item_path(item) %>
+          <%= row_icon_link :delete,
                       {controller: "menu_items", action: "destroy", id: item.id},
                       method: :delete,
                       data: {confirm: "Are you sure?"} %>

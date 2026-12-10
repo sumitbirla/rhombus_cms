@@ -30,9 +30,9 @@
       <td><%= tick album.allow_upload %></td>
       <td><%= tick album.voting_enabled %></td>
       <td><%= link_to pluralize(album.pictures.length, "photo"), admin_cms_pictures_path(imageable_type: :photoalbum, imageable_id: album.id) %></td>
-      <td>
-        <%= link_to "edit", edit_admin_cms_photo_album_path(album) %> &nbsp;
-        <%= link_to "delete",
+      <td class="actions">
+        <%= row_icon_link :edit, edit_admin_cms_photo_album_path(album) %>
+        <%= row_icon_link :delete,
                     {action: "destroy", id: album.id},
                     method: :delete,
                     data: {confirm: "Are you sure?"} %>

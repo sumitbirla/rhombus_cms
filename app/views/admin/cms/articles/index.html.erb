@@ -27,9 +27,9 @@
       <td><%= link_to article.title, admin_cms_article_path(article) %></td>
       <td><%= article.author %></td>
       <td><%= article_status(article) %></td>
-      <td>
-        <%= link_to "edit", edit_admin_cms_article_path(article) %> &nbsp;
-        <%= link_to "delete",
+      <td class="actions">
+        <%= row_icon_link :edit, edit_admin_cms_article_path(article) %>
+        <%= row_icon_link :delete,
                     {action: "destroy", id: article.id},
                     method: :delete,
                     data: {confirm: "Are you sure?"} %>

@@ -29,9 +29,9 @@
       <td><%= truncate(c.content, length: 40) %></td>
       <td><%= tick c.approved %></td>
       <td><%= tick c.spam %></td>
-      <td>
-        <%= link_to "edit", edit_admin_cms_comment_path(c) %> &nbsp;
-        <%= link_to "delete",
+      <td class="actions">
+        <%= row_icon_link :edit, edit_admin_cms_comment_path(c) %>
+        <%= row_icon_link :delete,
                     {action: "destroy", id: c.id},
                     method: :delete,
                     data: {confirm: "Are you sure?"} %></td>
